@@ -1,5 +1,5 @@
 // Tela de abertura (vinda da prévia aprovada): balões e confetes subindo, o logo da MV
-// num aro colorido e "Bem-vindo à festa!". Some sozinha em ~3 s ou com um toque.
+// em PNG transparente (sem girar) e "Bem-vindo à festa!". Some sozinha em ~3 s ou com um toque.
 // Aparece uma vez por carregamento da página. Se o JavaScript falhar, o CSS a esconde sozinho.
 import { useEffect, useState } from "react";
 import type React from "react";
@@ -75,11 +75,10 @@ export function SplashScreen({ cidade }: { cidade: string }) {
         .mv-splash .conf{position:absolute;width:8px;height:14px;border-radius:2px;top:-20px;animation:mvFall var(--d) linear var(--w) forwards}
         @keyframes mvFall{to{transform:translate(var(--x),110vh) rotate(720deg)}}
         .mv-splash .c{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center}
-        .mv-splash .ring{width:min(270px,62vw);aspect-ratio:1;border-radius:50%;padding:7px;background:conic-gradient(#f29bb8,#F6D36B,#8fd6c2,#2F5FD0,#E2407A,#f29bb8);animation:mvPop 1s cubic-bezier(.3,1.6,.5,1) .5s both,mvSpin 9s linear 1.5s infinite;box-shadow:0 30px 60px -30px rgba(47,95,208,.6)}
-        .mv-splash .ring img{width:100%;height:100%;border-radius:50%;background:#fff;object-fit:cover;animation:mvSpin 9s linear 1.5s infinite reverse}
-        @keyframes mvPop{from{transform:scale(0) rotate(-40deg)}}
-        @keyframes mvSpin{to{transform:rotate(360deg)}}
-        .mv-splash .hi{font-family:var(--font-display);font-size:clamp(1.9rem,6vw,2.6rem);font-weight:700;color:var(--primary);opacity:0;animation:mvFd .8s 1.2s forwards}
+        .mv-splash .sp-logo{width:min(440px,84vw);animation:mvPop .9s cubic-bezier(.3,1.5,.5,1) .4s both}
+        .mv-splash .sp-logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 34px rgba(47,95,208,.28))}
+        @keyframes mvPop{from{transform:scale(.6);opacity:0}}
+                .mv-splash .hi{font-family:var(--font-display);font-size:clamp(1.9rem,6vw,2.6rem);font-weight:700;color:var(--primary);opacity:0;animation:mvFd .8s 1.2s forwards}
         .mv-splash .hi span{display:block;font-family:var(--font-sans);font-size:.9rem;letter-spacing:.04em;color:var(--muted-foreground);font-weight:500}
         @keyframes mvFd{to{opacity:1}}
         @media (prefers-reduced-motion:reduce){.mv-splash *{animation:none!important}.mv-splash .hi{opacity:1}}
@@ -117,8 +116,8 @@ export function SplashScreen({ cidade }: { cidade: string }) {
         />
       ))}
       <div className="c">
-        <div className="ring">
-          <img src="/mv-imagens/logo.png" alt="" />
+        <div className="sp-logo">
+          <img src="/mv-imagens/logo-abertura.png" alt="MV Decorações" width={916} height={780} />
         </div>
         <p className="hi">
           Bem-vindo à festa!
