@@ -4,6 +4,7 @@ import { MessageCircle, Truck, Sparkles, Menu, X, ChevronRight, ShieldCheck } fr
 import { fotos, heroFoto } from "@/assets/photos";
 import { useSiteContent } from "@/lib/contentStore";
 import { PhotoRibbon } from "@/components/home/PhotoRibbon";
+import { SplashScreen } from "@/components/home/SplashScreen";
 import { ScrollDecorShow } from "@/components/home/ScrollDecorShow";
 import { DecorBuilder } from "@/components/home/DecorBuilder";
 import { PreviaMeio, PreviaFim } from "@/components/home/PreviaFinal";
@@ -80,6 +81,7 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background text-foreground antialiased selection:bg-gold/30 selection:text-foreground">
+      <SplashScreen cidade={activeCidade} />
       {/* ──────────────────────────────────────────────────────────── */}
       {/* 1. CABEÇALHO COM LOGOTIPO, NAVEGAÇÃO E BOTÃO DE ORÇAMENTO   */}
       {/* ──────────────────────────────────────────────────────────── */}
