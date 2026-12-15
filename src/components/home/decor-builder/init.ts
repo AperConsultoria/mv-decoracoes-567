@@ -152,6 +152,13 @@ $$('[data-fmt]').forEach(b=>b.onclick=()=>{S.fmt=b.dataset.fmt;sync();goTab(1);r
 L_mesa();drawAll();sync();goTab(0);
 
 
+    // Botões "Montar" dos serviços (fora deste bloco) escolhem o formato
+    window.addEventListener("mv:fmt", (e) => {
+      if (!FMT.some((f) => f.id === e.detail)) return;
+      S.fmt = e.detail;
+      sync();
+      goTab(1);
+    });
   } catch (err) {
     console.error("[MV] erro ao iniciar o Monte a sua", err);
   } finally {
