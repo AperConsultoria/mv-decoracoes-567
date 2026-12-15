@@ -12,7 +12,7 @@ const PASSOS = [
 
 const SVG = buildShowSvg();
 
-export function ScrollDecorShow({ waLink }: { waLink: string }) {
+export function ScrollDecorShow() {
   const secRef = useRef<HTMLElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
@@ -130,12 +130,10 @@ export function ScrollDecorShow({ waLink }: { waLink: string }) {
           />
           <a
             ref={doneRef}
-            href={waLink}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#monte"
             className="done-btn inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-xs font-bold text-primary-foreground shadow-soft"
           >
-            Quero uma assim
+            Agora monte a sua
           </a>
         </div>
       </div>

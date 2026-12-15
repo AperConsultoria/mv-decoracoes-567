@@ -42,9 +42,11 @@ import {
 import { useSiteContent } from "@/lib/contentStore";
 import { PhotoRibbon } from "@/components/home/PhotoRibbon";
 import { ScrollDecorShow } from "@/components/home/ScrollDecorShow";
+import { DecorBuilder } from "@/components/home/DecorBuilder";
+import builderCss from "@/components/home/decor-builder/builder.css?url";
 import { CustomerReviewsSection } from "@/components/home/CustomerReviewsSection";
 import { ClientMomentsSection } from "@/components/home/ClientMomentsSection";
-import { formatWhatsappAvailabilityLink, formatWhatsappGeneralLink } from "@/lib/whatsapp";
+import { formatWhatsappAvailabilityLink, formatWhatsappGeneralLink, normalizePhoneNumber } from "@/lib/whatsapp";
 
 // ====== DADOS DO NEGÓCIO (Padrões preservados conforme AGENTS.md) ======
 const NOME = "MV Decorações";
@@ -76,7 +78,10 @@ export const Route = createFileRoute("/")({
         content: "Sua festa inesquecível, sem complicação. Temas infantis, adultos, mesversário e esportes em Arapiraca.",
       },
     ],
-    links: [{ rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" }],
+    links: [
+      { rel: "stylesheet", href: builderCss },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" },
+    ],
   }),
   component: Index,
 });
@@ -480,12 +485,12 @@ function Index() {
       {/* ──────────────────────────────────────────────────────────── */}
       {/* 4b. DECORAÇÃO SENDO MONTADA AO ROLAR (vinda da prévia)       */}
       {/* ──────────────────────────────────────────────────────────── */}
-      <ScrollDecorShow
-        waLink={formatWhatsappGeneralLink(
-          activeTelefone,
-          "Olá! Vi no site a decoração sendo montada e quero uma assim para a minha festa. Pode me passar os valores?",
-        )}
-      />
+      <ScrollDecorShow />
+
+      {/* ──────────────────────────────────────────────────────────── */}
+      {/* 4c. MONTE A SUA DECORAÇÃO (vindo da prévia)                  */}
+      {/* ──────────────────────────────────────────────────────────── */}
+      <DecorBuilder fotos={galeriaFotos} phone={normalizePhoneNumber(activeTelefone)} />
 
       {/* ──────────────────────────────────────────────────────────── */}
       {/* 5. SEÇÃO DE AVALIAÇÕES REAIS DOS CLIENTES COM ATÉ 5 ESTRELAS */}
