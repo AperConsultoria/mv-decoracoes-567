@@ -30,7 +30,7 @@ export function PhotoRibbon({
         .mv-ribbon button:nth-child(odd){margin-top:28px}
         .mv-ribbon button:hover{transform:translateY(-6px)}
         .mv-ribbon button:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
-        .mv-ribbon img{display:block;width:200px;height:260px;object-fit:cover;border-radius:110px 110px 18px 18px;border:4px solid #fff;box-shadow:0 18px 36px -22px rgba(47,95,208,.55)}
+        .mv-ribbon img{display:block;width:200px;height:260px;object-fit:cover;border-radius:110px 110px 18px 18px;border:4px solid #fff;box-shadow:0 18px 36px -22px color-mix(in oklch,var(--primary) 60%,transparent)}
         @keyframes mvRib{to{transform:translateX(-50%)}}
         @media (max-width:600px){.mv-ribbon img{width:140px;height:182px}.mv-ribbon .tr{animation-duration:110s}}
         @media (prefers-reduced-motion:reduce){.mv-ribbon{overflow-x:auto}.mv-ribbon .tr{animation:none}}
