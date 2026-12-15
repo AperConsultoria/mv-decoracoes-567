@@ -246,7 +246,7 @@ function Index() {
 
             <h1 className="font-display text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl text-foreground">
               Sua festa dos sonhos,{" "}
-              <span className="italic text-primary font-normal">sem complicação</span>.
+              <span className="italic text-gold font-normal">sem complicação</span>.
             </h1>
 
             <p className="max-w-lg text-sm sm:text-base leading-relaxed text-muted-foreground">
