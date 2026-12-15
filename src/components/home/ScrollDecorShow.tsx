@@ -35,7 +35,12 @@ export function ScrollDecorShow() {
       const p = reduz
         ? 1
         : Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - window.innerHeight)));
-      pecas.forEach(([el, at]) => el.classList.toggle("shw", p >= at));
+      pecas.forEach(([el, at]) => {
+        const on = p >= at;
+        el.classList.toggle("shw", on);
+        // o reflexo no piso (<use>) só enxerga atributos: acompanha a peça
+        el.setAttribute("opacity", on ? "1" : "0");
+      });
       const passo = p < 0.18 ? 0 : p < 0.53 ? 1 : p < 0.68 ? 2 : 3;
       itens.forEach((li, i) => {
         li.classList.toggle("on", i === passo);
@@ -78,7 +83,7 @@ export function ScrollDecorShow() {
         .mv-show .stage{position:relative;border-radius:1.75rem;overflow:hidden;background:#fff;border:8px solid #fff;box-shadow:var(--shadow-soft)}
         .mv-show svg{display:block;width:100%;height:auto}
         .mv-show svg [data-at]{opacity:0;transform:scale(.25) translateY(40px);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .45s,transform .55s cubic-bezier(.3,1.6,.5,1)}
-        .mv-show svg circle[data-at]{transform-origin:center;transform:scale(0)}
+        .mv-show svg [data-b][data-at]{transform-origin:center;transform:scale(0)}
         .mv-show svg [data-at].shw{opacity:1;transform:none}
         .mv-show .done-btn{position:absolute;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.5s;white-space:nowrap}
         .mv-show .done-btn.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
