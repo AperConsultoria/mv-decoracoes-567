@@ -83,8 +83,8 @@ export function SplashScreen({ cidade }: { cidade: string }) {
         .mv-splash .hi span{display:block;font-family:var(--font-sans);font-size:.9rem;letter-spacing:.04em;color:var(--muted-foreground);font-weight:500}
         @keyframes mvFd{to{opacity:1}}
         .mv-splash .sp-by{position:absolute;left:50%;bottom:max(4.5vh,22px);z-index:3;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.35rem;opacity:0;animation:mvFd .9s ease .9s forwards;pointer-events:none}
-        .mv-splash .sp-by span{font-family:var(--font-sans,Poppins,sans-serif);font-size:.72rem;letter-spacing:.08em;color:rgba(31,42,68,.55)}
-        .mv-splash .sp-by img{width:min(96px,26vw);height:auto;opacity:.5}
+        .mv-splash .sp-by span{font-family:var(--font-sans,Poppins,sans-serif);font-size:.72rem;letter-spacing:.08em;color:#111}
+        .mv-splash .sp-by img{width:min(120px,32vw);height:auto}
         @media (prefers-reduced-motion:reduce){.mv-splash *{animation:none!important}.mv-splash .hi,.mv-splash .sp-by{opacity:1}}
       `}</style>
       {BALOES.map((b, i) => (
@@ -134,10 +134,10 @@ export function SplashScreen({ cidade }: { cidade: string }) {
       <div className="sp-by">
         <span>Por</span>
         <img
-          src="/mv-imagens/aper-consultoria-escura.png"
+          src="/mv-imagens/aper-consultoria-preto.png"
           alt="APER Consultoria"
-          width={354}
-          height={190}
+          width={600}
+          height={321}
         />
       </div>
     </div>
