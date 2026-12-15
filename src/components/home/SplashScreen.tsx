@@ -69,8 +69,9 @@ export function SplashScreen({ cidade }: { cidade: string }) {
         .mv-splash.out{opacity:0;visibility:hidden}
         .mv-splash.out>*{animation:none!important;opacity:0!important;transition:opacity .25s}
         @keyframes mvSpSafe{to{opacity:0;visibility:hidden}}
-        .mv-splash .bl{position:absolute;bottom:-160px;width:var(--s);aspect-ratio:.82;border-radius:50% 50% 48% 48%/55% 55% 45% 45%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85) 0 9%,transparent 10%),radial-gradient(circle at 40% 35%,var(--c),color-mix(in srgb,var(--c) 70%,#000) 100%);animation:mvUp var(--d) cubic-bezier(.3,.1,.3,1) var(--w) forwards;opacity:.95}
-        .mv-splash .bl::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:90px;background:rgba(60,70,110,.3)}
+        .mv-splash .bl{position:absolute;bottom:-200px;width:var(--s);aspect-ratio:.84;border-radius:50% 50% 47% 47%/56% 56% 44% 44%;background:radial-gradient(ellipse 20% 13% at 31% 24%,rgba(255,255,255,.95),rgba(255,255,255,0) 100%),radial-gradient(ellipse 6% 4% at 47% 16%,rgba(255,255,255,.75),rgba(255,255,255,0) 100%),radial-gradient(ellipse 30% 18% at 62% 86%,rgba(255,255,255,.22),rgba(255,255,255,0) 100%),radial-gradient(circle at 36% 30%,color-mix(in srgb,var(--c) 45%,#fff) 0%,var(--c) 42%,color-mix(in srgb,var(--c) 70%,#1f2a44) 100%);box-shadow:inset calc(var(--s)*-.08) calc(var(--s)*-.12) calc(var(--s)*.22) rgba(20,30,70,.22),0 calc(var(--s)*.12) calc(var(--s)*.25) calc(var(--s)*-.1) rgba(20,30,70,.15);animation:mvUp var(--d) cubic-bezier(.3,.1,.3,1) var(--w) forwards}
+        .mv-splash .bl::before{content:"";position:absolute;left:50%;top:97%;width:calc(var(--s)*.16);height:calc(var(--s)*.1);transform:translateX(-50%);background:color-mix(in srgb,var(--c) 78%,#1f2a44);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:2px}
+        .mv-splash .bl::after{content:"";position:absolute;left:50%;top:calc(97% + var(--s)*.1);width:20px;height:calc(var(--s)*1.3);transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 120' preserveAspectRatio='none'%3E%3Cpath d='M10 0c-8 10 8 20 0 30s8 20 0 30-8 20 0 30 8 20 0 30' fill='none' stroke='%23d4ac4e' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:.9}
         @keyframes mvUp{to{transform:translate(var(--x),-135vh) rotate(var(--r))}}
         .mv-splash .conf{position:absolute;width:8px;height:14px;border-radius:2px;top:-20px;animation:mvFall var(--d) linear var(--w) forwards}
         @keyframes mvFall{to{transform:translate(var(--x),110vh) rotate(720deg)}}
@@ -81,7 +82,10 @@ export function SplashScreen({ cidade }: { cidade: string }) {
                 .mv-splash .hi{font-family:var(--font-display);font-size:clamp(1.9rem,6vw,2.6rem);font-weight:700;color:var(--primary);opacity:0;animation:mvFd .8s 1.2s forwards}
         .mv-splash .hi span{display:block;font-family:var(--font-sans);font-size:.9rem;letter-spacing:.04em;color:var(--muted-foreground);font-weight:500}
         @keyframes mvFd{to{opacity:1}}
-        @media (prefers-reduced-motion:reduce){.mv-splash *{animation:none!important}.mv-splash .hi{opacity:1}}
+        .mv-splash .sp-by{position:absolute;left:50%;bottom:max(4.5vh,22px);z-index:3;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.35rem;opacity:0;animation:mvFd .9s ease .9s forwards;pointer-events:none}
+        .mv-splash .sp-by span{font-family:var(--font-sans,Poppins,sans-serif);font-size:.72rem;letter-spacing:.08em;color:rgba(31,42,68,.55)}
+        .mv-splash .sp-by img{width:min(96px,26vw);height:auto;opacity:.5}
+        @media (prefers-reduced-motion:reduce){.mv-splash *{animation:none!important}.mv-splash .hi,.mv-splash .sp-by{opacity:1}}
       `}</style>
       {BALOES.map((b, i) => (
         <i
@@ -126,6 +130,15 @@ export function SplashScreen({ cidade }: { cidade: string }) {
           Bem-vindo à festa!
           <span>Decoração de festas em {cidade.replace(" - ", "-")}</span>
         </p>
+      </div>
+      <div className="sp-by">
+        <span>Por</span>
+        <img
+          src="/mv-imagens/aper-consultoria-escura.png"
+          alt="APER Consultoria"
+          width={354}
+          height={190}
+        />
       </div>
     </div>
   );
