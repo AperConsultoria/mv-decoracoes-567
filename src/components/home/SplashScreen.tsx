@@ -117,7 +117,10 @@ export function SplashScreen({ cidade }: { cidade: string }) {
       ))}
       <div className="c">
         <div className="sp-logo">
-          <img src="/mv-imagens/logo-abertura.png" alt="MV Decorações" width={916} height={780} />
+          <picture>
+            <source srcSet="/mv-imagens/logo-mv.webp" type="image/webp" />
+            <img src="/mv-imagens/logo-mv.png" alt="MV Decorações" width={1100} height={937} />
+          </picture>
         </div>
         <p className="hi">
           Bem-vindo à festa!
