@@ -40,7 +40,7 @@ import {
   resolveAssetUrl,
 } from "@/assets/photos";
 import { useSiteContent } from "@/lib/contentStore";
-import { DecorationCard } from "@/components/home/DecorationCard";
+import { PhotoRibbon } from "@/components/home/PhotoRibbon";
 import { CustomerReviewsSection } from "@/components/home/CustomerReviewsSection";
 import { ClientMomentsSection } from "@/components/home/ClientMomentsSection";
 import { formatWhatsappAvailabilityLink, formatWhatsappGeneralLink } from "@/lib/whatsapp";
@@ -83,7 +83,6 @@ function Index() {
   const { content } = useSiteContent();
 
   const [menuMobileOpen, setMenuMobileOpen] = useState(false);
-  const [categoriaAtiva, setCategoriaAtiva] = useState("Todas");
   const [lightbox, setLightbox] = useState<{ img: string; nome: string } | null>(null);
   const [mensagemCopiada, setMensagemCopiada] = useState(false);
 
@@ -96,12 +95,6 @@ function Index() {
 
   // Galeria de fotos reais
   const galeriaFotos = content.gallery?.fotos || fotos;
-  const galeriaCategorias = ["Todas", "Infantil", "Bebê & Mesversário", "Esportes", "Adulto"];
-
-  const fotosFiltradas =
-    categoriaAtiva === "Todas"
-      ? galeriaFotos
-      : galeriaFotos.filter((g) => g.cat === categoriaAtiva);
 
   // Manipulador do formulário de contato rápido
   async function handleEnviarContato(e: FormEvent<HTMLFormElement>) {
@@ -317,79 +310,10 @@ function Index() {
       </section>
 
       {/* ──────────────────────────────────────────────────────────── */}
-      {/* 3. GALERIA PROFISSIONAL DE DECORAÇÕES COM FILTROS E WHATSAPP */}
+      {/* 3. CARROSSEL DE FOTOS EM ARCO (vindo da prévia aprovada)     */}
       {/* ──────────────────────────────────────────────────────────── */}
-      <section id="galeria" className="relative scroll-mt-20 bg-gallery py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-5">
-          {/* Título e Apresentação da Galeria */}
-          <div className="mx-auto max-w-2xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-card px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-gold shadow-sm">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Portfólio de Trabalhos</span>
-            </div>
-
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Galeria de Decorações
-            </h2>
-            <p className="mt-3 text-sm text-muted-foreground sm:text-base leading-relaxed">
-              Explore fotos reais de decorações montadas pela MV Decorações. Toque na imagem para ampliar ou consulte a disponibilidade da sua data pelo WhatsApp.
-            </p>
-          </div>
-
-          {/* Filtros de Categoria */}
-          <div className="mt-10 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Categorias de decoração">
-            {galeriaCategorias.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                role="tab"
-                aria-selected={categoriaAtiva === cat}
-                onClick={() => setCategoriaAtiva(cat)}
-                className={`rounded-full px-5 py-2.5 text-xs font-semibold transition-all active:scale-95 ${
-                  categoriaAtiva === cat
-                    ? "bg-primary text-primary-foreground shadow-soft ring-2 ring-primary/20"
-                    : "border border-border bg-card text-foreground hover:border-gold hover:bg-secondary"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          {/* Contador Discreto */}
-          <p className="mt-4 text-center text-xs text-muted-foreground">
-            Exibindo <strong>{fotosFiltradas.length}</strong> {fotosFiltradas.length === 1 ? "decoração" : "decorações"} na categoria <strong>{categoriaAtiva}</strong>
-          </p>
-
-          {/* Grade de Decorações */}
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {fotosFiltradas.map((item, idx) => (
-              <DecorationCard
-                key={item.id || item.n || idx}
-                id={String(item.n || idx)}
-                nome={item.nome || `Decoração ${item.cat} #${item.n}`}
-                img={item.img}
-                cat={item.cat}
-                aspect="portrait"
-                telefone={activeTelefone}
-                onZoom={(img, nome) => setLightbox({ img, nome })}
-              />
-            ))}
-          </div>
-
-          {/* Botão de Orçamento Geral abaixo da galeria */}
-          <div className="mt-14 text-center">
-            <a
-              href={activeWa}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-card px-8 py-3.5 text-xs font-bold text-foreground shadow-sm transition hover:bg-gold/10 hover:border-gold active:scale-95"
-            >
-              <MessageCircle className="h-4 w-4 text-gold" />
-              <span>Não encontrou seu tema? Fale conosco no WhatsApp</span>
-            </a>
-          </div>
-        </div>
+      <section id="galeria" aria-label="Decorações montadas pela MV" className="relative scroll-mt-20 bg-gallery">
+        <PhotoRibbon fotos={galeriaFotos} onOpen={(img, nome) => setLightbox({ img, nome })} />
       </section>
 
       {/* Lightbox / Modal de Foto Ampliada */}
