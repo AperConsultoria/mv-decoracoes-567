@@ -4,7 +4,7 @@
 .mvb button{font:inherit;color:inherit;cursor:pointer}
 .mvb [hidden]{display:none!important}
 .mvb img,.mvb svg{display:block}
-.mvb .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.8rem 1.4rem;border-radius:999px;font-size:.8rem;font-weight:700;border:1px solid transparent;text-decoration:none;transition:.25s}
+.mvb .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.8rem 1.4rem;border-radius:999px;font-size:.8rem;font-weight:700;border:1px solid transparent;text-decoration:none;transition:.15s}
 .mvb .btn:focus-visible,.mvb button:focus-visible,.mvb input:focus-visible,.mvb textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .mvb .mute{color:var(--muted-foreground)}
 .mvb{background:var(--cream)}
@@ -28,14 +28,14 @@
 .mvb .tabs button.on{color:var(--wine)}
 .mvb .tabs button.on::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:-1px;height:2px;background:var(--gg)}
 .mvb .tabs button.on b{background:var(--wine);color:#fff}
-.mvb .tp{display:none;padding:1.5rem 1.5rem 1.7rem;animation:tin .5s cubic-bezier(.2,.8,.2,1)}
+.mvb .tp{display:none;padding:1.5rem 1.5rem 1.7rem;animation:tin .2s ease-out}
 .mvb .tp.on{display:block}
-@keyframes tin{from{opacity:0;transform:translateY(14px)}}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
 .mvb .tp h3{font-size:1.45rem;margin-bottom:.2rem}
 .mvb .tp .sub{font-size:.86rem;color:var(--mute);margin-bottom:1.1rem}
 .mvb .lb{font-size:.78rem;font-weight:600;color:var(--wine);margin:1.2rem 0 .55rem;letter-spacing:.02em}
 .mvb .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:.6rem}
-.mvb .op{border:1px solid var(--line);background:#fff;border-radius:10px;padding:.7rem .6rem;display:flex;flex-direction:column;align-items:center;gap:.4rem;font-size:.8rem;font-weight:500;text-align:center;min-height:44px;transition:.25s}
+.mvb .op{border:1px solid var(--line);background:#fff;border-radius:10px;padding:.7rem .6rem;display:flex;flex-direction:column;align-items:center;gap:.4rem;font-size:.8rem;font-weight:500;text-align:center;min-height:44px;transition:.15s}
 .mvb .op svg{width:54px;height:44px}
 .mvb .op:hover{border-color:var(--gold)}
 .mvb .op.on{border-color:var(--rose);background:#fdf3f5;box-shadow:inset 0 0 0 1px var(--rose)}
@@ -44,7 +44,7 @@
 .mvb .fm .op img{aspect-ratio:16/10;object-fit:cover;width:100%}
 .mvb .fm .op div{padding:.4rem .7rem .7rem}
 .mvb .sw{display:flex;flex-wrap:wrap;gap:.55rem}
-.mvb .sw button{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);background:var(--c);position:relative;transition:transform .25s}
+.mvb .sw button{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);background:var(--c);position:relative;transition:transform .15s}
 .mvb .sw button:hover{transform:scale(1.08)}
 .mvb .sw button.on{box-shadow:0 0 0 2px var(--wine);transform:scale(1.08)}
 .mvb .sw button.on::after{content:attr(data-n);position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--wine);color:#fff;font-size:.62rem;display:grid;place-items:center;font-weight:600}
@@ -69,13 +69,15 @@
 .mvb .tnav{display:flex;justify-content:space-between;gap:.6rem;margin-top:1.6rem}
 .mvb .tnav .btn{min-height:46px;padding:.6rem 1.3rem;font-size:.88rem}
 .mvb .bk{background:var(--champ);color:var(--wine)}
-.mvb #scene .pop{transform-box:fill-box;transform-origin:50% 100%;animation:pop .55s cubic-bezier(.3,1.5,.5,1) both var(--dl,0s)}
-.mvb #scene .bb{transform-box:fill-box;transform-origin:center;animation:bpop .45s cubic-bezier(.3,1.7,.5,1) both var(--dl,0s)}
-@keyframes pop{from{transform:scale(.2) translateY(40px);opacity:0}}
-@keyframes bpop{from{transform:scale(0)}}
-.mvb #scene .sway{animation:swy 5s ease-in-out infinite alternate;transform-box:view-box;transform-origin:400px 600px}
-@keyframes swy{to{transform:rotate(.6deg)}}
-.mvb #scene .glow{animation:gl 2.4s ease-in-out infinite alternate}
+/* Entradas rápidas (antes ~0,55 s por peça e ~1 s no arco): a cena responde ao toque */
+.mvb #scene .pop{transform-box:fill-box;transform-origin:50% 100%;animation:pop .26s cubic-bezier(.2,.9,.3,1.2) both var(--dl,0s)}
+.mvb #scene .bb{transform-box:fill-box;transform-origin:center;animation:bpop .2s cubic-bezier(.3,1.4,.5,1) both var(--dl,0s)}
+.mvb #scene .bc{transform-box:fill-box;transform-origin:50% 100%;animation:cpop .22s ease-out both var(--dl,0s)}
+@keyframes pop{from{transform:scale(.6) translateY(16px);opacity:0}}
+@keyframes bpop{from{transform:scale(.3);opacity:0}}
+@keyframes cpop{from{transform:scale(.88);opacity:0}}
+/* sem oscilação infinita: ela obrigava o celular a repintar o SVG inteiro o tempo todo */
+.mvb #scene .glow{animation:gl 2.4s ease-in-out 4 alternate}
 @keyframes gl{to{opacity:.75}}
 @media (max-width:980px){.mvb .mk{grid-template-columns:1fr}
 .mvb .stage{position:sticky;top:118px;z-index:5;padding:8px;border-radius:20px}
@@ -125,3 +127,4 @@
 .mvb .ctl{top:96px;max-height:calc(100vh - 116px)}
 .mvb .sbox{max-width:calc((100vh - 280px)*4/3)}
 @media (max-width:980px){.mvb .stage{top:84px}.mvb .sbox{max-width:calc(32vh*4/3)}.mvb .ctl{max-height:none}}
+@media (prefers-reduced-motion:reduce){.mvb #scene .pop,.mvb #scene .bb,.mvb #scene .bc,.mvb #scene .glow,.mvb .tp{animation:none!important}.mvb .btn,.mvb .op,.mvb .sw button{transition:none!important}}

@@ -24,9 +24,14 @@ export function ScrollDecorShow() {
     const svg = svgRef.current;
     if (!sec || !svg) return;
     const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const pecas = Array.from(svg.querySelectorAll<SVGElement>("[data-at]")).map(
-      (el) => [el, Number(el.getAttribute("data-at"))] as const,
-    );
+    // guarda o estado de cada peça: só mexe no DOM quando ela muda (antes mexia em todas a cada quadro)
+    const pecas = Array.from(svg.querySelectorAll<SVGElement>("[data-at]")).map((el) => ({
+      el,
+      at: Number(el.getAttribute("data-at")),
+      on: false,
+    }));
+    let passoAtual = -1;
+    let ultimoDone = false;
     const itens = Array.from(stepsRef.current?.children ?? []) as HTMLElement[];
     let pedido = 0;
     const atualizar = () => {
@@ -35,19 +40,28 @@ export function ScrollDecorShow() {
       const p = reduz
         ? 1
         : Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - window.innerHeight)));
-      pecas.forEach(([el, at]) => {
-        const on = p >= at;
-        el.classList.toggle("shw", on);
+      for (const pc of pecas) {
+        const on = p >= pc.at;
+        if (on === pc.on) continue;
+        pc.on = on;
+        pc.el.classList.toggle("shw", on);
         // o reflexo no piso (<use>) só enxerga atributos: acompanha a peça
-        el.setAttribute("opacity", on ? "1" : "0");
-      });
+        pc.el.setAttribute("opacity", on ? "1" : "0");
+      }
       const passo = p < 0.18 ? 0 : p < 0.53 ? 1 : p < 0.68 ? 2 : 3;
-      itens.forEach((li, i) => {
-        li.classList.toggle("on", i === passo);
-        li.classList.toggle("done", i < passo);
-      });
+      if (passo !== passoAtual) {
+        passoAtual = passo;
+        itens.forEach((li, i) => {
+          li.classList.toggle("on", i === passo);
+          li.classList.toggle("done", i < passo);
+        });
+      }
       if (barRef.current) barRef.current.style.transform = `scaleX(${p})`;
-      doneRef.current?.classList.toggle("on", p > 0.95);
+      const done = p > 0.95;
+      if (done !== ultimoDone) {
+        ultimoDone = done;
+        doneRef.current?.classList.toggle("on", done);
+      }
     };
     const aoRolar = () => {
       if (!pedido) pedido = requestAnimationFrame(atualizar);
@@ -73,19 +87,19 @@ export function ScrollDecorShow() {
         .mv-show{height:340vh;background:linear-gradient(180deg,var(--background),var(--secondary) 50%,var(--background))}
         .mv-show .st{position:sticky;top:96px;height:calc(100vh - 96px);max-width:72rem;margin:0 auto;padding:0 1.25rem;display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:center}
         .mv-show ol{list-style:none;display:grid;gap:.4rem;margin:1.4rem 0 0;padding:0}
-        .mv-show li{display:flex;gap:1rem;align-items:flex-start;padding:.9rem 1rem;border-radius:1rem;opacity:.4;transition:background .4s,opacity .4s,box-shadow .4s}
+        .mv-show li{display:flex;gap:1rem;align-items:flex-start;padding:.9rem 1rem;border-radius:1rem;opacity:.4;transition:background .25s,opacity .25s,box-shadow .25s}
         .mv-show li.on{opacity:1;background:var(--card);box-shadow:var(--shadow-soft)}
         .mv-show li.done{opacity:.75}
-        .mv-show li i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:.8rem;background:var(--card);border:1px solid var(--border);color:var(--primary);transition:.4s}
+        .mv-show li i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:.8rem;background:var(--card);border:1px solid var(--border);color:var(--primary);transition:.25s}
         .mv-show li.on i,.mv-show li.done i{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
         .mv-show .bar{display:block;height:4px;border-radius:2px;background:var(--card);margin-top:1.4rem;overflow:hidden}
         .mv-show .bar span{display:block;height:100%;background:var(--gold);transform-origin:0;transform:scaleX(0)}
         .mv-show .stage{position:relative;border-radius:1.75rem;overflow:hidden;background:#fff;border:8px solid #fff;box-shadow:var(--shadow-soft)}
         .mv-show svg{display:block;width:100%;height:auto}
-        .mv-show svg [data-at]{opacity:0;transform:scale(.25) translateY(40px);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .45s,transform .55s cubic-bezier(.3,1.6,.5,1)}
+        .mv-show svg [data-at]{opacity:0;transform:scale(.25) translateY(40px);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .28s,transform .34s cubic-bezier(.25,1.3,.5,1)}
         .mv-show svg [data-b][data-at]{transform-origin:center;transform:scale(0)}
         .mv-show svg [data-at].shw{opacity:1;transform:none}
-        .mv-show .done-btn{position:absolute;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.5s;white-space:nowrap}
+        .mv-show .done-btn{position:absolute;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
         .mv-show .done-btn.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
         @media (max-width:980px){
           .mv-show{height:380vh}

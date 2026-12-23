@@ -253,17 +253,18 @@ export function initDecorBuilder(
     const BAL_FX = `<radialGradient id="bsh" cx="36%" cy="30%" r="36%"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="bsp" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".62" stop-color="#fff" stop-opacity=".92"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="brm" cx="50%" cy="50%" r="50%" fx="60%" fy="66%"><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset=".95" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="bao" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#2a1830" stop-opacity=".32"/><stop offset="1" stop-color="#2a1830" stop-opacity="0"/></radialGradient><radialGradient id="bub" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset=".78" stop-color="#fff" stop-opacity=".12"/><stop offset=".94" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></radialGradient><radialGradient id="csh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3b2418" stop-opacity=".38"/><stop offset=".6" stop-color="#3b2418" stop-opacity=".14"/><stop offset="1" stop-color="#3b2418" stop-opacity="0"/></radialGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6420"/><stop offset=".22" stop-color="#d9b560"/><stop offset=".38" stop-color="#fff1c2"/><stop offset=".55" stop-color="#c99a3e"/><stop offset=".8" stop-color="#e8c878"/><stop offset="1" stop-color="#7d5a1c"/></linearGradient><linearGradient id="goldv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".4" stop-color="#d4ab52"/><stop offset="1" stop-color="#8a6420"/></linearGradient>`;
     // um balão: sombra de contato, corpo levemente oval (girado ao acaso), brilho, reflexo e borda
     function balao(cx, cy, r, fill, rot, dl, bolha) {
+      const cab = dl == null ? "<g>" : `<g class="bb" style="--dl:${dl}s">`;
       const x = cx.toFixed(1),
         y = cy.toFixed(1),
         ry = (r * 1.06).toFixed(1),
         rr = r.toFixed(1);
       const ao = `<ellipse cx="${(cx + r * 0.16).toFixed(1)}" cy="${(cy + r * 0.22).toFixed(1)}" rx="${(r * 1.12).toFixed(1)}" ry="${(r * 1.16).toFixed(1)}" fill="url(#bao)"/>`;
       if (bolha)
-        return `<g class="bb" style="--dl:${dl}s">${ao}<circle cx="${x}" cy="${y}" r="${rr}" fill="url(#bub)" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/><ellipse cx="${(cx - r * 0.36).toFixed(1)}" cy="${(cy - r * 0.42).toFixed(1)}" rx="${(r * 0.22).toFixed(1)}" ry="${(r * 0.12).toFixed(1)}" fill="#fff" opacity=".85" transform="rotate(-35 ${(cx - r * 0.36).toFixed(1)} ${(cy - r * 0.42).toFixed(1)})"/><path d="M${(cx + r * 0.2).toFixed(1)} ${(cy + r * 0.72).toFixed(1)}a${(r * 0.8).toFixed(1)} ${(r * 0.8).toFixed(1)} 0 0 0 ${(r * 0.52).toFixed(1)} ${(-r * 0.5).toFixed(1)}" stroke="#fff" stroke-opacity=".55" stroke-width="${(r * 0.06).toFixed(1)}" fill="none" stroke-linecap="round"/></g>`;
+        return `${cab}${ao}<circle cx="${x}" cy="${y}" r="${rr}" fill="url(#bub)" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/><ellipse cx="${(cx - r * 0.36).toFixed(1)}" cy="${(cy - r * 0.42).toFixed(1)}" rx="${(r * 0.22).toFixed(1)}" ry="${(r * 0.12).toFixed(1)}" fill="#fff" opacity=".85" transform="rotate(-35 ${(cx - r * 0.36).toFixed(1)} ${(cy - r * 0.42).toFixed(1)})"/><path d="M${(cx + r * 0.2).toFixed(1)} ${(cy + r * 0.72).toFixed(1)}a${(r * 0.8).toFixed(1)} ${(r * 0.8).toFixed(1)} 0 0 0 ${(r * 0.52).toFixed(1)} ${(-r * 0.5).toFixed(1)}" stroke="#fff" stroke-opacity=".55" stroke-width="${(r * 0.06).toFixed(1)}" fill="none" stroke-linecap="round"/></g>`;
       const sx = cx - r * 0.36,
         sy = cy - r * 0.42,
         f = (v) => v.toFixed(1);
-      return `<g class="bb" style="--dl:${dl}s">${ao}<g transform="rotate(${rot.toFixed(0)} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="${rr}" ry="${ry}" fill="${fill}"/><ellipse cx="${x}" cy="${y}" rx="${rr}" ry="${ry}" fill="url(#bsh)"/><ellipse cx="${x}" cy="${y}" rx="${rr}" ry="${ry}" fill="url(#brm)"/></g><g transform="rotate(-40 ${f(sx)} ${f(sy)})"><ellipse cx="${f(sx)}" cy="${f(sy)}" rx="${f(r * 0.22)}" ry="${f(r * 0.1)}" fill="url(#bsp)"/></g><circle cx="${f(cx - r * 0.12)}" cy="${f(cy - r * 0.56)}" r="${f(r * 0.045)}" fill="#fff" opacity=".85"/><path d="M${f(cx + r * 0.5)} ${f(cy + r * 0.58)}q${f(r * 0.28)} ${f(-r * 0.22)} ${f(r * 0.32)} ${f(-r * 0.55)}" stroke="#fff" stroke-opacity=".28" stroke-width="${f(r * 0.07)}" stroke-linecap="round" fill="none"/></g>`;
+      return `${cab}${ao}<g transform="rotate(${rot.toFixed(0)} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="${rr}" ry="${ry}" fill="${fill}"/><ellipse cx="${x}" cy="${y}" rx="${rr}" ry="${ry}" fill="url(#bsh)"/><ellipse cx="${x}" cy="${y}" rx="${rr}" ry="${ry}" fill="url(#brm)"/></g><g transform="rotate(-40 ${f(sx)} ${f(sy)})"><ellipse cx="${f(sx)}" cy="${f(sy)}" rx="${f(r * 0.22)}" ry="${f(r * 0.1)}" fill="url(#bsp)"/></g><circle cx="${f(cx - r * 0.12)}" cy="${f(cy - r * 0.56)}" r="${f(r * 0.045)}" fill="#fff" opacity=".85"/><path d="M${f(cx + r * 0.5)} ${f(cy + r * 0.58)}q${f(r * 0.28)} ${f(-r * 0.22)} ${f(r * 0.32)} ${f(-r * 0.55)}" stroke="#fff" stroke-opacity=".28" stroke-width="${f(r * 0.07)}" stroke-linecap="round" fill="none"/></g>`;
     }
     function L_wall() {
       return `<defs><linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6efe8"/><stop offset=".7" stop-color="#f3e8de"/><stop offset="1" stop-color="#e9dacc"/></linearGradient><radialGradient id="wlz" cx="50%" cy="22%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-color="#3a2418" stop-opacity="0"/><stop offset="1" stop-color="#3a2418" stop-opacity=".22"/></radialGradient><linearGradient id="ripa" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".035"/><stop offset=".12" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".04"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcc3a4"/><stop offset=".4" stop-color="#d2b591"/><stop offset="1" stop-color="#bd9a72"/></linearGradient><linearGradient id="rfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="rfm" maskUnits="userSpaceOnUse" x="0" y="${FLOOR}" width="800" height="${600 - FLOOR}"><rect x="0" y="${FLOOR}" width="800" height="${600 - FLOOR}" fill="url(#rfg)"/></mask><linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="glw" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="4" dy="10" stdDeviation="9" flood-color="#3a2014" flood-opacity=".26"/></filter><filter id="shb" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#2a1830" flood-opacity=".28"/></filter>${BAL_FX}${OBJ_FX}</defs>
@@ -354,11 +355,20 @@ export function initDecorBuilder(
       const R = rng(99);
       return (
         `<defs>${d}</defs><g filter="url(#shb)">` +
-        bs
-          .map((b, i) =>
-            balao(b.x, b.y, b.r, `url(#b${b.ci})`, R() * 180, (i * 0.006).toFixed(3), b.bub),
-          )
-          .join("") +
+        (() => {
+          // Em blocos: ~8 animações em vez de ~100 (muito mais leve no celular)
+          const BL = 8,
+            tam = Math.ceil(bs.length / BL);
+          let h = "";
+          for (let c = 0; c < BL; c++) {
+            const grupo = bs
+              .slice(c * tam, (c + 1) * tam)
+              .map((b) => balao(b.x, b.y, b.r, `url(#b${b.ci})`, R() * 180, null, b.bub))
+              .join("");
+            if (grupo) h += `<g class="bc" style="--dl:${(c * 0.022).toFixed(3)}s">${grupo}</g>`;
+          }
+          return h;
+        })() +
         "</g>"
       );
     }
@@ -662,7 +672,18 @@ export function initDecorBuilder(
       vig: L_vig,
     };
     svg.innerHTML = LAY.map((l) => `<g id="ly-${l}"></g>`).join("");
+    // tira as classes de animação de entrada (pop/bb/bc) do trecho; mantém o resto
+    const semAnim = (h) =>
+      h.replace(/class="([^"]*)"/g, (m, c) => {
+        const r = c
+          .split(/\s+/)
+          .filter((t) => t && t !== "pop" && t !== "bb" && t !== "bc")
+          .join(" ");
+        return r ? `class="${r}"` : "";
+      });
+    let QUIET = new Set();
     const draw = (...ls) => {
+      const pedidas = new Set(ls);
       if (ls.includes("mesa") && !ls.includes("items")) ls.push("items");
       if (ls.includes("bal")) {
         ["cyl", "chao"].forEach((x) => {
@@ -672,9 +693,21 @@ export function initDecorBuilder(
       LAY.forEach((l) => {
         if (ls.includes(l)) {
           if (l === "items") L_mesaSlots();
-          $("#ly-" + l).innerHTML = FN[l]();
+          const h = FN[l]();
+          // camadas que só foram refeitas por tabela (ex.: cilindros quando o arco muda)
+          // ou que mudaram só de cor/texto entram direto, sem repetir a animação
+          $("#ly-" + l).innerHTML = QUIET.has(l) || (!pedidas.has(l) && l !== "items") ? semAnim(h) : h;
         }
       });
+    };
+    // desenha sem animação de entrada nas camadas indicadas (troca de cor, texto etc.)
+    const drawQ = (quietas, ...ls) => {
+      QUIET = new Set(quietas);
+      try {
+        draw(...ls);
+      } finally {
+        QUIET = new Set();
+      }
     };
     function L_mesaSlots() {
       if (!SLOT.C) L_mesa();
@@ -799,7 +832,7 @@ export function initDecorBuilder(
           S.bal.push(v);
         }
         sync();
-        draw("bal", "items");
+        drawQ(["bal", "items"], "bal", "items");
         return;
       }
       S[k] = v;
@@ -807,10 +840,10 @@ export function initDecorBuilder(
       ({
         fmt: () => {},
         pan: () => draw("panel", "bal"),
-        panC: () => draw("panel", "rug"),
+        panC: () => drawQ(["panel", "rug"], "panel", "rug"),
         arc: () => draw("bal"),
         mesa: () => draw("mesa"),
-        cilC: () => draw("cyl", "mesa"),
+        cilC: () => drawQ(["cyl", "mesa"], "cyl", "mesa"),
       })[k]?.();
       if (k === "fmt" && e.isTrusted) setTimeout(() => goTab(1), 300);
     });
@@ -839,14 +872,14 @@ export function initDecorBuilder(
       S.tema = S.tema === n ? null : n;
       S.temaTxt = "";
       sync();
-      draw("panel");
+      drawQ(["panel"], "panel");
     });
     $("#iTema").addEventListener("input", (e) => {
       S.temaTxt = e.target.value;
       if (S.temaTxt) S.tema = null;
       $$("#oTema button").forEach((b) => b.classList.remove("on"));
       upd();
-      draw("panel");
+      drawQ(["panel"], "panel");
     });
     $("#iNome").addEventListener("input", (e) => {
       S.nome = e.target.value;
@@ -856,7 +889,7 @@ export function initDecorBuilder(
     $("#iIdade").addEventListener("input", (e) => {
       S.idade = e.target.value;
       upd();
-      draw("items");
+      drawQ(["items"], "items");
     });
     $("#cBub").addEventListener("change", (e) => {
       S.bub = e.target.checked;
