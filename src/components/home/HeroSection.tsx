@@ -3,7 +3,7 @@
 // só na tela de abertura (SplashScreen), por isso não aparecem aqui.
 // Variantes: "a" = tudo centralizado sobre a animação; "b" = texto à esquerda e vitrine de
 // fotos reais em molduras de arco à direita.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type React from "react";
 import { CONTORNO } from "@/components/home/ledContorno";
 
@@ -15,6 +15,16 @@ type Props = {
   vitrine?: { img: string; alt: string }[];
   /** Variante "d": logo da MV com a bonequinha, contornado por fita de LED. */
   logo?: { src: string; webp?: string; alt: string };
+  /** Variante "d": foto da decoração em moldura de arco, contornada por fita de LED (substitui o logo). */
+  fotos?: { src: string; webp?: string; alt: string }[];
+  /** Título em linhas fixas (a última é o destaque); a fita de LED contorna o bloco todo. */
+  linhas?: string[];
+  /** Selo redondo com texto girando, sobre o canto da foto. */
+  /** Onde fica a fita de LED na variante "d": contornando a foto ou o título. */
+  led?: "foto" | "titulo" | "ambos";
+  selo?: string;
+  /** Etiqueta sobre a foto, dizendo qual decoração é. */
+  legenda?: { titulo: string; sub: string };
   titulo?: string;
   destaque?: string;
   /** Família da fonte do título (padrão: a do site). */
@@ -158,6 +168,47 @@ const CSS = `
 .mvh.pausa .lg{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.mvh .lg,.mvh .lg img,.mvh .lg svg{animation:none}.mvh .lg svg{opacity:1}}
 
+/* D2: carrossel de fotos das decorações em arco (sem LED: o LED agora contorna o título) */
+.mvh .lg.ft{width:min(25rem,86%);padding-bottom:1.6rem}
+.mvh .ft .fto{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:50% 50% 1.5rem 1.5rem/40% 40% 1.5rem 1.5rem;background:#f3e7ef;box-shadow:0 0 0 5px #fff,0 28px 54px -18px rgba(47,95,208,.38);animation:mvhPop .9s cubic-bezier(.3,1.5,.5,1) .2s both}
+.mvh .ft .sl{position:absolute;inset:0;display:block;opacity:0;transition:opacity 1.1s ease}
+.mvh .ft .sl.on{opacity:1}
+.mvh .ft .sl img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 24%;filter:none;animation:none;transform:scale(1.06);transition:transform 6.5s ease-out}
+.mvh .ft .sl.on img{transform:scale(1)}
+.mvh .ft .pts{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:.4rem}
+.mvh .ft .pts button{all:unset;box-sizing:border-box;width:.5rem;height:.5rem;border-radius:999px;background:color-mix(in srgb,var(--h-blue) 28%,transparent);cursor:pointer;transition:width .35s ease,background .35s ease;position:relative}
+.mvh .ft .pts button::after{content:"";position:absolute;inset:-.6rem -.2rem}
+.mvh .ft .pts button.on{width:1.5rem;background:var(--h-blue)}
+.mvh .ft .pts button:focus-visible{outline:2px solid var(--h-blue);outline-offset:3px}
+@media(max-width:899px){.mvh .lg.ft{width:min(15.5rem,66%);margin-bottom:.4rem}}
+@media(prefers-reduced-motion:reduce){.mvh .ft .fto{animation:none}.mvh .ft .sl,.mvh .ft .sl img{transition:none;transform:none}}
+.mvh .ft .selo{position:absolute;top:3%;right:-11%;width:5.9rem;height:5.9rem;border-radius:50%;background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--h-blue) 14%,transparent),0 14px 30px -10px rgba(47,95,208,.45);display:grid;place-items:center;color:var(--h-blue);animation:mvhPop .8s cubic-bezier(.3,1.5,.5,1) .9s both}
+.mvh .ft .selo svg{position:absolute;inset:0;left:0;top:0;width:100%;height:100%;opacity:1;filter:none;animation:mvhGira 18s linear infinite}
+.mvh .ft .selo i svg{position:static;width:100%;height:100%;animation:none}
+.mvh .ft .selo text{font:600 9px Poppins,sans-serif;letter-spacing:.26em;fill:currentColor;text-transform:uppercase}
+.mvh .ft .selo i{width:1.5rem;height:1.5rem;display:block;color:#ff4f93}
+.mvh .ft .leg{position:absolute;left:-10%;bottom:1.5%;max-width:70%;padding:.36rem .7rem .4rem;border-radius:.8rem;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.95);box-shadow:0 16px 34px -14px rgba(27,42,74,.45);animation:mvhPop .8s cubic-bezier(.3,1.5,.5,1) 1.1s both}
+.mvh .ft .leg b{display:block;font-family:var(--hf,Georgia,serif);font-weight:400;font-size:.88rem;line-height:1.1;color:var(--h-ink)}
+.mvh .ft .leg span{display:block;margin-top:.12rem;font:500 .5rem Poppins,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:color-mix(in srgb,var(--h-ink) 62%,transparent)}
+@keyframes mvhGira{to{transform:rotate(360deg)}}
+@media(max-width:899px){.mvh .ft .selo{width:4.3rem;height:4.3rem;right:-9%}.mvh .ft .selo i{width:1.1rem;height:1.1rem}.mvh .ft .selo text{font-size:9px}.mvh .ft .leg{left:-13%;bottom:.5%;padding:.3rem .55rem .34rem}.mvh .ft .leg b{font-size:.74rem}.mvh .ft .leg span{font-size:.44rem}}
+@media(prefers-reduced-motion:reduce){.mvh .ft .selo,.mvh .ft .leg{animation:none}.mvh .ft .selo svg{animation:none}}
+.mvh .ft .fw{position:relative}
+.mvh .ft.lf{padding-bottom:0}
+.mvh .ft.lf .fto{box-shadow:0 26px 50px -18px rgba(47,95,208,.35)}
+.mvh .ft .led{position:absolute;inset:-9px;border-radius:50% 50% 2.1rem 2.1rem/40% 40% 2.1rem 2.1rem;border:4px solid currentColor;opacity:0;pointer-events:none;filter:drop-shadow(0 0 2px currentColor) drop-shadow(0 0 6px currentColor) drop-shadow(0 0 14px currentColor);animation:mvhLiga 1s steps(1) .7s forwards}
+.mvh .ft .led::after{content:"";position:absolute;inset:1px;border-radius:inherit;border:2px solid #fff}
+@media(prefers-reduced-motion:reduce){.mvh .ft .led{animation:none;opacity:1}}
+@media(max-width:700px){.mvh{padding:5.5rem 1.25rem 2.2rem}.mvh.vb .in{gap:1.5rem}.mvh .lx{display:none}.mvh .lg.ft{width:min(15.5rem,66%);margin-bottom:0}.mvh .ft .led{inset:-7px;border-width:3px}.mvh .ft .leg{left:-16%;bottom:.5%;max-width:none;white-space:nowrap;padding:.24rem .45rem .28rem}.mvh .ft .leg b{font-size:.64rem}.mvh .ft .leg span{font-size:.38rem}.mvh .ey{font-size:.64rem;letter-spacing:.17em}.mvh h1{margin-top:.7rem;font-size:clamp(1.95rem,8.2vw,2.3rem)!important}.mvh .lead{font-size:.9rem;line-height:1.55;margin-top:.85rem}.mvh .pts{margin-top:.8rem;gap:.4rem 1.1rem;font-size:.76rem}.mvh .ctas{margin-top:1rem;gap:.2rem 1rem}.mvh .btn{min-height:2.9rem}.mvh .lnk{min-height:2.4rem;font-size:.84rem;margin:0 auto}.mvh .txt::before{inset:-1rem -1rem}}
+/* Título em letreiro de neon: fita de LED contorna o bloco do título e troca de cor (ciclo de 8 s) */
+.mvh h1 .lns{position:relative;display:inline-block;max-width:100%;padding:.2em .42em .24em;margin-left:-.42em}
+.mvh h1 .ln{display:block}
+.mvh h1 .lns::before,.mvh h1 .lns::after{content:"";position:absolute;pointer-events:none;border-radius:.62em}
+.mvh h1 .lns::before{inset:0;border:3px solid currentColor;opacity:0;filter:drop-shadow(0 0 2px currentColor) drop-shadow(0 0 7px currentColor) drop-shadow(0 0 16px currentColor);animation:mvhCorBase 8s linear 1.4s infinite,mvhLiga 1.1s steps(1) .7s forwards}
+.mvh h1 .lns::after{inset:1.5px;border:1.5px solid #fff;opacity:.9;animation:mvhLiga 1.1s steps(1) .7s both}
+.mvh.pausa h1 .lns::before{animation-play-state:paused}
+@media(max-width:899px){.mvh h1 .lns{padding:.16em .34em .2em;margin-left:-.2em}.mvh h1 .lns::before{border-width:2.5px}}
+@media(prefers-reduced-motion:reduce){.mvh h1 .lns::before{animation:none;opacity:1;color:#4f7df0}.mvh h1 .lns::after{animation:none}}
 /* Destaque do título aceso como LED, trocando de cor junto com o contorno do logo (mesmo ciclo de 8 s) */
 .mvh.vd h1 em{animation:mvhEmLed 8s linear 1.4s infinite,mvhEmLiga 1.1s steps(1) .7s both;text-shadow:0 0 10px color-mix(in srgb,currentColor 40%,transparent),0 0 24px color-mix(in srgb,currentColor 30%,transparent)}
 @keyframes mvhEmLed{0%,100%{color:#e2407a}25%{color:#2f5fd0}50%{color:#0fa585}75%{color:#d99200}}
@@ -224,6 +275,11 @@ export function HeroSection({
   variant = "a",
   vitrine = [],
   logo,
+  fotos,
+  linhas,
+  selo,
+  led = "titulo",
+  legenda,
   titulo = "Sua festa dos sonhos,",
   destaque = "sem complicação",
   fonteTitulo,
@@ -231,6 +287,19 @@ export function HeroSection({
   estiloTitulo,
 }: Props) {
   const ref = useRef<HTMLElement>(null);
+  const lista = fotos ?? [];
+  const [idx, setIdx] = useState(0);
+
+  // Troca a foto a cada 5,5 s (não troca com a aba escondida, o topo fora da tela ou animações desligadas).
+  useEffect(() => {
+    if (lista.length < 2) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      if (document.hidden || ref.current?.classList.contains("pausa")) return;
+      setIdx((i) => (i + 1) % lista.length);
+    }, 5500);
+    return () => window.clearInterval(id);
+  }, [idx, lista.length]);
 
   // Pausa a animação quando o topo sai da tela (poupa bateria no celular).
   useEffect(() => {
@@ -333,15 +402,33 @@ export function HeroSection({
         <div className="txt">
           <span className="ey">Decorações em {cidade}</span>
           <h1>
-            {titulo}{" "}
-            <span className="nw">
-              <em>{destaque}</em>.
-            </span>
+            {linhas ? (
+              <span className="lns">
+                {linhas.map((l) => (
+                  <span key={l} className="ln">
+                    {l}
+                  </span>
+                ))}
+                <span className="ln">
+                  <span className="nw">
+                    <em>{destaque}</em>.
+                  </span>
+                </span>
+              </span>
+            ) : (
+              <>
+                {titulo}{" "}
+                <span className="nw">
+                  <em>{destaque}</em>.
+                </span>
+              </>
+            )}
           </h1>
           <p className="lead">
-            Você escolhe o tema e nós cuidamos de cada detalhe com amor e bom gosto. A entrega e a
-            retirada são combinadas diretamente com você por mensagem, para organizarmos tudo
-            conforme as necessidades do seu evento.
+            Você escolhe o tema e nós cuidamos de cada detalhe com amor e bom gosto. <span className="lx">
+              {" "}A entrega e a retirada são combinadas diretamente com você por mensagem, para
+              organizarmos tudo conforme as necessidades do seu evento.
+            </span>
           </p>
           <ul className="pts">
             <li>
@@ -365,7 +452,69 @@ export function HeroSection({
           </div>
         </div>
 
-        {variant === "d" && logo && (
+        {variant === "d" && lista.length > 0 && (
+          <div className={`lg ft${led === "foto" || led === "ambos" ? " lf" : ""}`}>
+            <div className="fw">
+              {(led === "foto" || led === "ambos") && <span className="led" aria-hidden="true" />}
+              <div className="fto">
+                {lista.map((f, i) => (
+                  <picture key={f.src} className={`sl${i === idx ? " on" : ""}`}>
+                    {f.webp && <source srcSet={f.webp} type="image/webp" />}
+                    <img
+                      src={f.src}
+                      alt={f.alt}
+                      width={900}
+                      height={1125}
+                      fetchPriority={i === 0 ? "high" : "auto"}
+                      loading={i === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                    />
+                  </picture>
+                ))}
+              </div>
+            </div>
+            {selo && (
+              <div className="selo" aria-hidden="true">
+                <svg viewBox="0 0 100 100">
+                  <defs>
+                    <path id="mvh-selo" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" />
+                  </defs>
+                  <text>
+                    <textPath href="#mvh-selo" startOffset="0">
+                      {selo}
+                    </textPath>
+                  </text>
+                </svg>
+                <i>
+                  <svg viewBox="0 0 24 24" fill="currentColor" style={{ animation: "none" }}>
+                    <path d="M12 21s-7.5-4.6-9.4-9.2C1.2 8.2 3.6 5 6.8 5c2 0 3.5 1 5.2 3 1.7-2 3.2-3 5.2-3 3.2 0 5.6 3.2 4.2 6.8C19.5 16.4 12 21 12 21z" />
+                  </svg>
+                </i>
+              </div>
+            )}
+            {legenda && (
+              <div className="leg">
+                <b>{legenda.titulo}</b>
+                <span>{legenda.sub}</span>
+              </div>
+            )}
+            {lista.length > 1 && (
+              <div className="pts">
+                {lista.map((f, i) => (
+                  <button
+                    key={f.src}
+                    type="button"
+                    className={i === idx ? "on" : ""}
+                    aria-label={`Ver decoração ${i + 1} de ${lista.length}`}
+                    aria-current={i === idx}
+                    onClick={() => setIdx(i)}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+        {variant === "d" && lista.length === 0 && logo && (
           <div className="lg">
             <svg viewBox="-40 -40 1180 1017" aria-hidden="true">
               <path className="tubo" d={CONTORNO} />
