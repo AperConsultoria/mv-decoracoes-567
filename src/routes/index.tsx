@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { MessageCircle, Truck, Sparkles, Menu, X, ChevronRight, ShieldCheck } from "lucide-react";
-import { fotos, heroFoto } from "@/assets/photos";
+import { MessageCircle, Menu, X } from "lucide-react";
+import { fotos } from "@/assets/photos";
 import { useSiteContent } from "@/lib/contentStore";
 import { PhotoRibbon } from "@/components/home/PhotoRibbon";
 import { SplashScreen } from "@/components/home/SplashScreen";
+import { HeroSection } from "@/components/home/HeroSection";
 import { ScrollDecorShow } from "@/components/home/ScrollDecorShow";
 import { DecorBuilder } from "@/components/home/DecorBuilder";
 import { PreviaMeio, PreviaFim } from "@/components/home/PreviaFinal";
@@ -76,7 +77,6 @@ function Index() {
   ];
 
   const [logoFailed, setLogoFailed] = useState(false);
-  const [heroFailed, setHeroFailed] = useState(false);
   const logoSize = content.globalStyles?.logoSizePx || 40;
 
   return (
@@ -191,102 +191,25 @@ function Index() {
       {/* ──────────────────────────────────────────────────────────── */}
       {/* 2. SEÇÃO INICIAL (HERO): MENSAGEM, FOTO E CHAMADA            */}
       {/* ──────────────────────────────────────────────────────────── */}
-      <section
-        id="inicio"
-        className="relative overflow-hidden bg-hero pt-24 lg:pt-32 pb-16 lg:pb-24"
-      >
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
-          {/* Texto de Apresentação */}
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-card px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-gold shadow-sm">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Decorações em {activeCidade}</span>
-            </div>
-
-            <h1 className="font-display text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl text-foreground">
-              Sua festa dos sonhos,{" "}
-              <span className="italic text-gold font-normal">sem complicação</span>.
-            </h1>
-
-            <p className="max-w-lg text-sm sm:text-base leading-relaxed text-muted-foreground">
-              Você escolhe o tema e nós cuidamos de cada detalhe com amor e bom gosto. A entrega e a
-              retirada são combinadas diretamente com você por mensagem, para organizarmos tudo
-              conforme as necessidades do seu evento.
-            </p>
-
-            {/* Badges de Destaque */}
-            <div className="grid grid-cols-2 gap-3 pt-2 sm:max-w-md">
-              <div className="flex items-center gap-2 rounded-2xl border border-border/80 bg-card p-3 shadow-xs">
-                <Truck className="h-4 w-4 text-primary shrink-0" />
-                <span className="text-xs font-medium text-foreground">Entrega & Montagem</span>
-              </div>
-              <div className="flex items-center gap-2 rounded-2xl border border-border/80 bg-card p-3 shadow-xs">
-                <ShieldCheck className="h-4 w-4 text-gold shrink-0" />
-                <span className="text-xs font-medium text-foreground">Peças Higienizadas</span>
-              </div>
-            </div>
-
-            {/* Chamadas para Ação */}
-            <div className="flex flex-wrap items-center gap-3 pt-4">
-              <a
-                href={activeWa}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-xs font-bold text-primary-foreground shadow-soft transition hover:opacity-95 hover:shadow-lg active:scale-95"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>Solicitar Orçamento no WhatsApp</span>
-              </a>
-
-              <a
-                href="#galeria"
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-6 py-3.5 text-xs font-semibold text-foreground transition hover:border-gold hover:bg-secondary active:scale-95"
-              >
-                <span>Ver Decorações</span>
-                <ChevronRight className="h-3.5 w-3.5 text-gold" />
-              </a>
-            </div>
-          </div>
-
-          {/* Fotografia Principal de Destaque */}
-          <div className="relative flex justify-center">
-            <div
-              className="absolute -inset-4 rounded-[2.5rem] bg-gold/15 blur-2xl"
-              aria-hidden="true"
-            />
-            <div className="relative overflow-hidden rounded-[2.2rem] border border-border/80 bg-card p-2 shadow-2xl transition hover:scale-[1.01]">
-              {heroFailed ? (
-                <div className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-5 rounded-[1.8rem] bg-gradient-to-br from-rose-100 via-amber-50 to-rose-200 p-8 text-center text-rose-900">
-                  <Sparkles className="h-14 w-14 text-amber-600" />
-                  <span className="font-display text-3xl font-bold">
-                    Momentos únicos começam aqui
-                  </span>
-                  <span className="text-sm">
-                    Conheça nossos temas e solicite seu orçamento pelo WhatsApp.
-                  </span>
-                </div>
-              ) : (
-                <img
-                  src={heroFoto}
-                  alt="Decoração de festa da MV Decorações"
-                  width={700}
-                  height={850}
-                  onError={() => setHeroFailed(true)}
-                  className="aspect-[4/5] w-full rounded-[1.8rem] object-cover"
-                />
-              )}
-              <div className="absolute bottom-5 inset-x-5 rounded-2xl bg-black/60 p-3.5 backdrop-blur-md text-white shadow-lg">
-                <p className="text-xs font-bold font-display">
-                  Acabamento Impecável & Balões Orgânicos
-                </p>
-                <p className="text-[11px] text-slate-200">
-                  Kits personalizados para cada comemoração
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSection
+        cidade={activeCidade}
+        whatsappUrl={activeWa}
+        variant="d"
+        logo={{
+          src: "/mv-imagens/logo-mv.png",
+          webp: "/mv-imagens/logo-mv.webp",
+          alt: `${activeNome} - ${activeCidade}`,
+        }}
+        titulo="Sua festa merece uma decoração"
+        destaque="de encher os olhos"
+        fonteTitulo={'"DM Serif Display", "Playfair Display", Georgia, serif'}
+        pesoTitulo={400}
+        estiloTitulo={{
+          "--hsz": "clamp(2.6rem, 5.4vw + 0.4rem, 4.25rem)",
+          "--hlh": 1.03,
+          "--hls": "-0.018em",
+        }}
+      />
 
       {/* ──────────────────────────────────────────────────────────── */}
       {/* 3. CARROSSEL DE FOTOS EM ARCO (vindo da prévia aprovada)     */}

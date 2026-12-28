@@ -87,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap",
       },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
     ],
@@ -121,7 +121,9 @@ function DevAuditoriaFloatingButton() {
         title="Página temporária de auditoria visual de temas [DEV]"
       >
         <span>🔍 Auditoria de Fotos</span>
-        <span className="bg-amber-400 text-black px-1.5 py-0.2 rounded text-[10px] font-mono font-bold">DEV</span>
+        <span className="bg-amber-400 text-black px-1.5 py-0.2 rounded text-[10px] font-mono font-bold">
+          DEV
+        </span>
       </Link>
     </div>
   );
