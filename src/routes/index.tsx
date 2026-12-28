@@ -94,6 +94,17 @@ function Index() {
 
   const [menuMobileOpen, setMenuMobileOpen] = useState(false);
   const [lightbox, setLightbox] = useState<{ img: string; nome: string } | null>(null);
+  // No celular, o botão flutuante do WhatsApp some enquanto o botão do topo está na tela (evita um cobrir o outro)
+  const [ctaTopoVisivel, setCtaTopoVisivel] = useState(false);
+  useEffect(() => {
+    const alvo = document.querySelector(".mvh .btn");
+    if (!alvo || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver((entradas) => setCtaTopoVisivel(!!entradas[0]?.isIntersecting), {
+      threshold: 0.2,
+    });
+    obs.observe(alvo);
+    return () => obs.disconnect();
+  }, []);
 
   // Valores reativos com fallback para as constantes declaradas no topo
   const activeNome = content.business?.nome || NOME;
@@ -261,7 +272,7 @@ function Index() {
               alt: `Decoração Rei Leão da ${activeNome} em ${activeCidade}`,
             },
           ]}
-          led="ambos"
+          led="foto"
           linhas={["Sua festa merece", "uma decoração"]}
           legenda={{ titulo: "Tema Rei Leão", sub: `Pegue e Monte · ${activeCidade}` }}
           titulo="Sua festa merece uma decoração"
@@ -368,7 +379,7 @@ function Index() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Falar no WhatsApp com a MV Decorações"
-          className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white shadow-2xl transition hover:scale-110 active:scale-95"
+          className={`fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white shadow-2xl transition hover:scale-110 active:scale-95 ${ctaTopoVisivel ? "max-sm:invisible max-sm:scale-75 max-sm:opacity-0" : ""}`}
         >
           <MessageCircle className="h-7 w-7" />
         </a>

@@ -199,7 +199,7 @@ const CSS = `
 .mvh .ft .led{position:absolute;inset:-9px;border-radius:50% 50% 2.1rem 2.1rem/40% 40% 2.1rem 2.1rem;border:4px solid currentColor;opacity:0;pointer-events:none;filter:drop-shadow(0 0 2px currentColor) drop-shadow(0 0 6px currentColor) drop-shadow(0 0 14px currentColor);animation:mvhLiga 1s steps(1) .7s forwards}
 .mvh .ft .led::after{content:"";position:absolute;inset:1px;border-radius:inherit;border:2px solid #fff}
 @media(prefers-reduced-motion:reduce){.mvh .ft .led{animation:none;opacity:1}}
-@media(max-width:700px){.mvh{padding:5.2rem 1.25rem 1.6rem}.mvh.vb .in{gap:1.2rem}.mvh .lg.ft{width:min(13rem,58%);margin-bottom:0}.mvh .ft .led{inset:-7px;border-width:3px}.mvh .ft .leg{left:-16%;bottom:.5%;max-width:none;white-space:nowrap;padding:.24rem .45rem .28rem}.mvh .ft .leg b{font-size:.64rem}.mvh .ft .leg span{font-size:.38rem}.mvh .ey{font-size:.64rem;letter-spacing:.17em}.mvh h1{margin-top:.7rem;font-size:clamp(1.95rem,8.2vw,2.3rem)!important}.mvh .lead{font-size:.9rem;line-height:1.5;margin-top:.7rem}.mvh .pts{margin-top:.65rem;gap:.4rem 1.1rem;font-size:.76rem}.mvh .ctas{margin-top:.8rem;gap:.2rem 1rem}.mvh .btn{min-height:2.9rem}.mvh .lnk{min-height:2.4rem;font-size:.84rem;margin:0 auto}.mvh .txt::before{inset:-1rem -1rem}.mvh .txt{text-align:center}.mvh .ey{justify-content:center}.mvh .ey::after{display:block}.mvh h1 .lns{margin-left:0}.mvh .lead{margin-left:auto;margin-right:auto}.mvh .pts{justify-content:center}.mvh .ctas{justify-content:center}}
+@media(max-width:700px){.mvh{padding:6.3rem 1.25rem 1.6rem}.mvh.vb .in{gap:1.2rem}.mvh .lg.ft{width:min(12.4rem,56%);margin-bottom:0}.mvh .ft .led{inset:-7px;border-width:3px}.mvh .ft .leg{left:-16%;bottom:.5%;max-width:none;white-space:nowrap;padding:.24rem .45rem .28rem}.mvh .ft .leg b{font-size:.64rem}.mvh .ft .leg span{font-size:.38rem}.mvh .ey{font-size:.64rem;letter-spacing:.17em}.mvh h1{margin-top:.7rem;font-size:clamp(1.95rem,8.2vw,2.3rem)!important}.mvh .lead{font-size:.9rem;line-height:1.5;margin-top:.7rem}.mvh .pts{margin-top:.65rem;gap:.4rem 1.1rem;font-size:.76rem}.mvh .ctas{margin-top:.8rem;gap:.2rem 1rem}.mvh .btn{min-height:2.9rem}.mvh .lnk{min-height:2.4rem;font-size:.84rem;margin:0 auto}.mvh .txt::before{inset:-1rem -1rem}.mvh .txt{text-align:center}.mvh .ey{justify-content:center}.mvh .ey::after{display:block}.mvh h1 .lns{margin-left:0}.mvh .lead{margin-left:auto;margin-right:auto}.mvh .pts{justify-content:center}.mvh .ctas{justify-content:center}}
 @media(min-width:900px){.mvh.vb .in{grid-template-columns:1.12fr .88fr;gap:2.25rem;max-width:67rem}.mvh h1{margin-top:.85rem}.mvh .lead{margin-top:1.05rem;max-width:36rem}.mvh .pts{margin-top:1.1rem}.mvh .ctas{margin-top:1.5rem}}
 @media(min-width:1024px){.mvh{padding:7.6rem 1.25rem 4.5rem}}
 /* Título em letreiro de neon: fita de LED contorna o bloco do título e troca de cor (ciclo de 8 s) */
@@ -209,6 +209,8 @@ const CSS = `
 .mvh h1 .lns::before{inset:0;border:3px solid currentColor;opacity:0;filter:drop-shadow(0 0 2px currentColor) drop-shadow(0 0 7px currentColor) drop-shadow(0 0 16px currentColor);animation:mvhCorBase 8s linear 1.4s infinite,mvhLiga 1.1s steps(1) .7s forwards}
 .mvh h1 .lns::after{inset:1.5px;border:1.5px solid #fff;opacity:.9;animation:mvhLiga 1.1s steps(1) .7s both}
 .mvh.pausa h1 .lns::before{animation-play-state:paused}
+.mvh h1 .lns.sem::before,.mvh h1 .lns.sem::after{display:none}
+.mvh.vd h1 .lns.sem em{animation:none;text-shadow:none;color:var(--h-blue)}
 @media(max-width:899px){.mvh h1 .lns{padding:.16em .34em .2em;margin-left:-.2em}.mvh h1 .lns::before{border-width:2.5px}}
 @media(prefers-reduced-motion:reduce){.mvh h1 .lns::before{animation:none;opacity:1;color:#4f7df0}.mvh h1 .lns::after{animation:none}}
 /* Destaque do título aceso como LED, trocando de cor junto com o contorno do logo (mesmo ciclo de 8 s) */
@@ -405,7 +407,7 @@ export function HeroSection({
           <span className="ey">Decorações em {cidade}</span>
           <h1>
             {linhas ? (
-              <span className="lns">
+              <span className={`lns${led === "foto" ? " sem" : ""}`}>
                 {linhas.map((l) => (
                   <span key={l} className="ln">
                     {l}
