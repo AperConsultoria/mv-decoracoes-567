@@ -97,6 +97,7 @@ const DEF = () => ({
   nome: "Helena",
   tema: null,
   temaTxt: "",
+  logo: "",
   arc: "lateral",
   bal: ["Azul royal", "Pink", "Branco"],
   bub: true,
@@ -255,6 +256,8 @@ function L_panel() {
     ty = 215;
     w = 250;
   }
+  const lw = w * 0.82,
+    ly = ty - (lw * 539) / 900 / 2;
   const nm = S.nome.trim(),
     fs = Math.min(78, (w * 1.9) / Math.max(nm.length, 3));
   const tema = S.tema ? IT.find((i) => i.n === S.tema).nome : S.temaTxt;
@@ -267,10 +270,13 @@ function L_panel() {
       .replace(/fill="[^"]*"/g, 'fill="url(#glt)"')
       .replace(/stroke="[^"]*"/g, 'stroke="none"')
       .replace(/filter="[^"]*"/g, "")}</g>` +
-    (nm
+    (S.logo
+      ? `<image class="pop" style="--dl:.15s" href="${S.logo}" x="${400 - lw / 2}" y="${ly}" width="${lw}" height="${(lw * 539) / 900}" preserveAspectRatio="xMidYMid meet"/>`
+      : "") +
+    (!S.logo && nm
       ? `<text class="pop" style="--dl:.15s" x="400" y="${ty}" text-anchor="middle" font-family="Great Vibes,cursive" font-size="${fs}" fill="${tx}" stroke="${dk ? "#00000033" : "#ffffff66"}" stroke-width=".6" paint-order="stroke">${esc(nm)}</text>`
       : "") +
-    (tema
+    (!S.logo && tema
       ? `<text class="pop" style="--dl:.25s" x="400" y="${ty + (nm ? 36 : 0)}" text-anchor="middle" font-family="Poppins,sans-serif" font-size="13" letter-spacing="3" fill="${tx}" opacity=".85">${esc(tema.toUpperCase().slice(0, 28))}</text>`
       : "")
   );
@@ -539,15 +545,25 @@ function L_vig() {
   return `<rect width="800" height="600" fill="url(#vig)" pointer-events="none"/><rect width="800" height="600" filter="url(#gr)" pointer-events="none"/>`;
 }
 
-let cache = "";
-export function buildShowSvg(): string {
-  if (cache) return cache;
+const cache = new Map<string, string>();
+// Opções: nome/tema escritos no painel e prefixo dos ids (evita ids repetidos quando a cena
+// aparece em dois lugares da mesma página, como na abertura e na seção ao rolar).
+export function buildShowSvg(
+  opts: { nome?: string; tema?: string; prefix?: string; enfeites?: string[]; logo?: string } = {},
+): string {
+  const nomePainel = opts.nome ?? "Helena";
+  const temaPainel = opts.tema ?? "";
+  const pf = opts.prefix ?? "d";
+  const enf = opts.enfeites ?? ["bolo", "doces", "flores", "neon"];
+  const chave = `${pf}|${nomePainel}|${temaPainel}|${enf.join(",")}|${opts.logo ?? ""}`;
+  const guardado = cache.get(chave);
+  if (guardado) return guardado;
   const keep = S;
   const px = (t) =>
     t
-      .replace(/id="([^"]+)"/g, 'id="d-$1"')
-      .replace(/url\(#([^)]+)\)/g, "url(#d-$1)")
-      .replace(/href="#([^"]+)"/g, 'href="#d-$1"')
+      .replace(/id="([^"]+)"/g, `id="${pf}-$1"`)
+      .replace(/url\(#([^)]+)\)/g, `url(#${pf}-$1)`)
+      .replace(/href="#([^"]+)"/g, `href="#${pf}-$1"`)
       .replace(/ class="[^"]*"/g, "");
   // balões recebem o ponto de rolagem um a um
   const marca = (t, a0, span) => {
@@ -561,7 +577,9 @@ export function buildShowSvg(): string {
   S = Object.assign(DEF(), {
     pan: "redondo",
     panC: "Azul bebê",
-    nome: "Helena",
+    nome: nomePainel,
+    temaTxt: temaPainel,
+    logo: opts.logo ?? "",
     arc: "completo",
     bal: ["Azul royal", "Pink", "Branco", "Amarelo"],
     bub: true,
@@ -578,7 +596,7 @@ export function buildShowSvg(): string {
   parts.push(marca(px(L_bal()), 0.2, 0.3));
   // reflexo no piso das peças da frente
   parts.push(
-    `<g mask="url(#d-rfm)"><use href="#d-frente" transform="matrix(1 0 0 -1 0 ${2 * FLOOR})"/></g>`,
+    `<g mask="url(#${pf}-rfm)"><use href="#${pf}-frente" transform="matrix(1 0 0 -1 0 ${2 * FLOOR})"/></g>`,
   );
   parts.push(`<g data-at=".6">${px(L_rug())}</g>`);
   const fr = [];
@@ -591,16 +609,19 @@ export function buildShowSvg(): string {
     ["doces", 0.75],
     ["flores", 0.8],
     ["neon", 0.86],
-  ].forEach(([e, at]) => {
-    S.enf = [e];
-    fr.push(`<g data-at="${at}">${px(L_items())}</g>`);
-  });
+  ]
+    .filter(([e]) => enf.includes(e as string))
+    .forEach(([e, at]) => {
+      S.enf = [e];
+      fr.push(`<g data-at="${at}">${px(L_items())}</g>`);
+    });
   fr.push(marca(px(L_chao()), 0.9, 0.05));
-  parts.push(`<g id="d-frente">${fr.join("")}</g>`);
+  parts.push(`<g id="${pf}-frente">${fr.join("")}</g>`);
   parts.push(px(L_vig()));
   S = keep;
   L_mesa();
   // começa escondido também no reflexo, antes do JavaScript rodar
-  cache = parts.join("").replace(/ data-at="/g, ' opacity="0" data-at="');
-  return cache;
+  const svg = parts.join("").replace(/ data-at="/g, ' opacity="0" data-at="');
+  cache.set(chave, svg);
+  return svg;
 }
