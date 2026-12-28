@@ -433,7 +433,7 @@ export function HeroSection({
           <ul className="pts">
             <li>
               {Check}
-              Entrega &amp; montagem
+              Entrega combinada
             </li>
             <li>
               {Check}
