@@ -158,7 +158,6 @@ function Index() {
           <a
             href="#inicio"
             className="flex min-w-0 items-center gap-3 transition hover:opacity-90"
-            aria-label={`Ir para o início de ${activeNome}`}
           >
             {logoFailed ? (
               <span
@@ -195,7 +194,7 @@ function Index() {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-xs font-medium uppercase tracking-wider text-muted-foreground transition hover:text-primary"
+                className="-my-2 py-2 text-xs font-medium uppercase tracking-wider text-muted-foreground transition hover:text-primary"
               >
                 {item.label}
               </a>

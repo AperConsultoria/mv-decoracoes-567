@@ -65,6 +65,7 @@
 .mvp footer h5{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;margin-bottom:1rem}
 .mvp footer ul{list-style:none;display:grid;gap:.5rem}
 .mvp footer a:hover{color:#fff}
+.mvp footer li a,.mvp footer .copy a{display:inline-block;padding:.32rem .1rem}
 .mvp .copy{border-top:1px solid rgba(255,255,255,.2);margin-top:2.5rem;padding-top:1.4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font-size:.76rem}
 .mvp .aper{display:flex;align-items:center;gap:.7rem}
 .mvp .aper img{width:96px;height:auto;opacity:.6}
